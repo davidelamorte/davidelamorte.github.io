@@ -11,7 +11,7 @@ import monaLatin from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth
 type Tok = string | { k: string; t: string; after?: string };
 const BR = '\n'; // a new paragraph of the sentence
 const sentence: Tok[] = [
-  'I’m Davide Lamorte, a', { k: 'profile', t: 'full stack engineer' }, 'specialised in frontend, based in Turin. In',
+  'I’m Davide Lamorte, a', { k: 'profile', t: 'full stack developer' }, 'specialised in frontend, based in Turin. In',
   { k: 'path', t: '7+ years' }, 'I’ve built interfaces for a', { k: 'labanof', t: 'forensic catalogue', after: ',' },
   'a large-scale', { k: 'worx', t: 'e-commerce', after: ',' }, 'a', { k: 'sayduck', t: '3D platform', after: ',' },
   { k: 'hostelworld', t: 'travel experiences', after: ',' }, { k: 'volvere', t: 'my own product', after: ',' },
@@ -39,8 +39,8 @@ const skills = [
   { label: 'Tooling', value: 'Jest · OpenTelemetry · Docker · Kubernetes · GitHub Actions' },
   { label: 'Backend & AI', value: 'Node.js · Express · Python · FastAPI · MongoDB · PostgreSQL · OpenAI API · Claude API · RAG' },
 ];
-const title = 'Davide Lamorte — Full Stack Engineer · Frontend specialist';
-const description = 'Portfolio of Davide Lamorte, full stack engineer specialised in frontend with 7+ years building web products: e-commerce, travel booking, SaaS and scientific platforms. Based in Turin, open to remote.';
+const title = 'Davide Lamorte · Senior Full Stack Developer — Frontend Specialist';
+const description = 'Portfolio of Davide Lamorte, senior full stack developer specialised in frontend with 7+ years building web products: e-commerce, travel booking, SaaS and scientific platforms. Based in Turin, open to remote.';
 // canonical and absolute social image need the final domain: set `site` in astro.config.mjs
 const canonical = Astro.site ? new URL('/', Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
@@ -48,8 +48,8 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Davide Lamorte',
-  jobTitle: 'Full Stack Engineer',
-  description: 'Full stack engineer specialised in frontend.',
+  jobTitle: 'Senior Full Stack Developer',
+  description: 'Senior full stack developer specialised in frontend.',
   email: 'mailto:lamortedavide@gmail.com',
   telephone: '+39 347 168 0367',
   address: { '@type': 'PostalAddress', addressLocality: 'Turin', addressCountry: 'IT' },
@@ -73,7 +73,7 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Davide Lamorte, Full Stack Engineer and frontend specialist" />
+    <meta property="og:image:alt" content="Davide Lamorte, Senior Full Stack Developer and frontend specialist" />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -98,12 +98,12 @@ const jsonLd = {
           <path fill="var(--bg)" fill-rule="evenodd" d="M7 10h5a10 10 0 0 1 0 20H7zM11.5 14.5v11h.5a5.5 5.5 0 0 0 0-11zM24 10h4.5v15.5H33V30h-9z" />
         </svg>
       </a>
-      <span class="top__role mono">Full Stack Engineer · Frontend specialist</span>
+      <span class="top__role mono">Senior Full Stack Developer — Frontend Specialist</span>
       <a class="top__cv" href="/Davide-Lamorte-CV-2026.pdf" download>CV <Icon name="download-minimalistic-linear" /></a>
     </header>
 
     <main>
-      <h1 class="sr">Davide Lamorte — Full Stack Engineer · Frontend specialist</h1>
+      <h1 class="sr">Davide Lamorte, Senior Full Stack Developer — Frontend Specialist</h1>
       <div class="say" id="say">
         {words.map((x) =>
           'br' in x ? <span class="br"></span> : 'w' in x ? (
