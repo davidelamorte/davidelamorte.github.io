@@ -109,7 +109,7 @@ const jsonLd = {
           'br' in x ? <span class="br"></span> : 'w' in x ? (
             <><span class="w" style={`--i:${x.i}`}>{x.w}</span>{' '}</>
           ) : (
-            <><span class="w w--t" style={`--i:${x.i}`}><a class="t" href={`#${x.k}`} role="button" aria-expanded="false" aria-controls={x.k} data-k={x.k} data-thumb={thumbs[x.k]} data-title={projects.find((p) => p.slug === x.k)?.title}>{x.t}<i class="t__n" aria-hidden="true">{String(x.n).padStart(2, '0')}</i><span class="t__fill" aria-hidden="true">{x.t}<i class="t__n">{String(x.n).padStart(2, '0')}</i></span></a>{x.after}</span>{' '}</>
+            <><span class="w w--t" style={`--i:${x.i}`}><a class="t" href={`#${x.k}`} role="button" aria-expanded="false" aria-controls={x.k} data-k={x.k} data-thumb={thumbs[x.k]} data-title={projects.find((p) => p.slug === x.k)?.title}>{x.t}<i class="t__n" aria-hidden="true">{String(x.n).padStart(2, '0')}</i><span class="t__fill" aria-hidden="true"><span class="t__slide"><span class="t__copy">{x.t}<i class="t__n">{String(x.n).padStart(2, '0')}</i></span></span></span></a>{x.after}</span>{' '}</>
           )
         )}
       </div>

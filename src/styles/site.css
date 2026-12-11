@@ -78,9 +78,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .w { display: inline-block; transition: opacity 0.5s var(--ease); }
 .t { position: relative; display: inline-block; padding: 0.02em 0.2em 0.1em 0.22em; border: 0.05em solid var(--fg); border-radius: 0.24em; line-height: 0.9; font-stretch: 88%; font-weight: 740; letter-spacing: -0.03em; white-space: nowrap; cursor: pointer; }
 .t__n { display: inline-block; margin-left: 0.5em; font: 500 0.17em/1 var(--mono); letter-spacing: 0.04em; vertical-align: 2.6em; font-style: normal; }
-/* the layer sits over the border too, so no hairline can show between fill and outline */
-.t__fill { position: absolute; inset: -0.05em; padding: 0.07em 0.25em 0.15em 0.27em; border-radius: 0.24em; background: var(--fg); color: var(--tone, var(--bg)); clip-path: inset(100% 0 0 0); transition: clip-path 0.5s var(--ease); user-select: none; pointer-events: none; }
-.t:hover .t__fill, .t:focus-visible .t__fill, .t[aria-expanded='true'] .t__fill { clip-path: inset(0); }
+/* The filled copy of the word slides up inside a clipped box while its text slides down by the same amount,
+   so the letters stay still and only the edge of the fill moves. Transforms only: animating clip-path could
+   flash the whole layer for a frame. The box covers the border too, so no hairline shows. */
+.t__fill { position: absolute; inset: -0.05em; overflow: hidden; border-radius: 0.24em; user-select: none; pointer-events: none; }
+.t__slide, .t__copy { display: block; height: 100%; transition: transform 0.5s var(--ease); will-change: transform; }
+.t__slide { overflow: hidden; background: var(--fg); color: var(--tone, var(--bg)); transform: translateY(101%); }
+.t__copy { padding: 0.07em 0.25em 0.15em 0.27em; transform: translateY(-101%); }
+.t:hover .t__slide, .t:focus-visible .t__slide, .t[aria-expanded='true'] .t__slide,
+.t:hover .t__copy, .t:focus-visible .t__copy, .t[aria-expanded='true'] .t__copy { transform: none; }
 .t:focus-visible { outline-offset: 5px; }
 .say.has-open > .w { opacity: 0.5; }
 .say.has-open { cursor: zoom-out; }
