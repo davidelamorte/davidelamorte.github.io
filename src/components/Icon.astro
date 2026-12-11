@@ -1,0 +1,9 @@
+---
+// Solar icons (Iconify), inlined at build time: no runtime, no extra requests.
+import { icons } from '@iconify-json/solar/icons.json';
+interface Props { name: string; class?: string }
+const { name, class: cls = '' } = Astro.props;
+const body = (icons as Record<string, { body: string }>)[name]?.body;
+if (!body) throw new Error(`Unknown Solar icon: ${name}`);
+---
+<svg class:list={['icon', cls]} viewBox="0 0 24 24" aria-hidden="true" set:html={body} />

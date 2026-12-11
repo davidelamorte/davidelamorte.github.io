@@ -1,0 +1,209 @@
+---
+// "One sentence": the whole portfolio is a single sentence; every highlighted word opens in place.
+import '@fontsource-variable/mona-sans/wdth.css';
+import '@fontsource-variable/geist-mono';
+import '../styles/site.css';
+import { Picture, getImage } from 'astro:assets';
+import Icon from '../components/Icon.astro';
+import { projects, path } from '../data/projects';
+import monaLatin from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
+
+type Tok = string | { k: string; t: string; after?: string };
+const BR = '\n'; // a new paragraph of the sentence
+const sentence: Tok[] = [
+  'I’m Davide Lamorte, a', { k: 'profile', t: 'full stack engineer' }, 'specialised in frontend, based in Turin. In',
+  { k: 'path', t: '7+ years' }, 'I’ve built interfaces for a', { k: 'labanof', t: 'forensic catalogue', after: ',' },
+  'a large-scale', { k: 'worx', t: 'e-commerce', after: ',' }, 'a', { k: 'sayduck', t: '3D platform', after: ',' },
+  { k: 'hostelworld', t: 'travel experiences', after: ',' }, { k: 'volvere', t: 'my own product', after: ',' },
+  { k: 'nextatlas', t: 'trend forecasting' }, 'and more. There’s', { k: 'timeframe', t: 'a paper', after: ',' }, 'too.',
+  { k: 'contact', t: 'Say hello', after: '.' },
+];
+const triggers = sentence.filter((t): t is Exclude<Tok, string> => typeof t !== 'string');
+const thumbs = Object.fromEntries(
+  await Promise.all(projects.map(async (p) => [p.slug, (await getImage({ src: p.image, width: 640, format: 'webp' })).src]))
+);
+let i = 0;
+const words = sentence.flatMap((tok) =>
+  tok === BR ? [{ br: true }] : typeof tok === 'string' ? tok.split(' ').map((w) => ({ w, i: i++ })) : [{ ...tok, n: triggers.indexOf(tok) + 1, i: i++ }]
+);
+const label = (k: string) => triggers.find((t) => t.k === k)!.t;
+const around = (k: string) => {
+  const at = triggers.findIndex((t) => t.k === k);
+  return { n: at + 1, prev: triggers[at - 1], next: triggers[at + 1] };
+};
+
+const skills = [
+  { label: 'Frontend', value: 'React · Next.js · TypeScript · JavaScript · Redux · SWR · GraphQL' },
+  { label: 'UI & design', value: 'UX/UI · Design systems · Material UI · Storybook · SCSS' },
+  { label: 'Visualisation', value: 'D3.js · Three.js · GSAP' },
+  { label: 'Tooling', value: 'Jest · OpenTelemetry · Docker · Kubernetes · GitHub Actions' },
+  { label: 'Backend & AI', value: 'Node.js · Express · Python · FastAPI · MongoDB · PostgreSQL · OpenAI API · Claude API · RAG' },
+];
+const title = 'Davide Lamorte — Full Stack Engineer · Frontend specialist';
+const description = 'Portfolio of Davide Lamorte, full stack engineer specialised in frontend with 7+ years building web products: e-commerce, travel booking, SaaS and scientific platforms. Based in Turin, open to remote.';
+// canonical and absolute social image need the final domain: set `site` in astro.config.mjs
+const canonical = Astro.site ? new URL('/', Astro.site).href : undefined;
+const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Davide Lamorte',
+  jobTitle: 'Full Stack Engineer',
+  description: 'Full stack engineer specialised in frontend.',
+  email: 'mailto:lamortedavide@gmail.com',
+  telephone: '+39 347 168 0367',
+  address: { '@type': 'PostalAddress', addressLocality: 'Turin', addressCountry: 'IT' },
+  knowsLanguage: ['it', 'en'],
+  knowsAbout: ['React', 'Next.js', 'TypeScript', 'Design systems', 'D3.js', 'Three.js', 'Node.js', 'Python'],
+  ...(canonical ? { url: canonical } : {}),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5f36d" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Davide Lamorte, Full Stack Engineer and frontend specialist" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href={monaLatin} crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <!-- the sentence is set only once its typeface is there, so it never re-wraps in front of the reader -->
+    <script is:inline>
+      (() => {
+        const go = () => document.documentElement.classList.add('ready');
+        document.fonts.load('640 1em "Mona Sans Variable"').then(go, go);
+        setTimeout(go, 2500);
+      })();
+    </script>
+    <a class="skip" href="#say">Skip to content</a>
+    <header class="top">
+      <a class="top__name" href="/" aria-label="Davide Lamorte, home">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="var(--fg)" />
+          <path fill="var(--bg)" fill-rule="evenodd" d="M7 10h5a10 10 0 0 1 0 20H7zM11.5 14.5v11h.5a5.5 5.5 0 0 0 0-11zM24 10h4.5v15.5H33V30h-9z" />
+        </svg>
+      </a>
+      <span class="top__role mono">Full Stack Engineer · Frontend specialist</span>
+      <a class="top__cv" href="/Davide-Lamorte-CV-2026.pdf" download>CV <Icon name="download-minimalistic-linear" /></a>
+    </header>
+
+    <main>
+      <h1 class="sr">Davide Lamorte — Full Stack Engineer · Frontend specialist</h1>
+      <div class="say" id="say">
+        {words.map((x) =>
+          'br' in x ? <span class="br"></span> : 'w' in x ? (
+            <><span class="w" style={`--i:${x.i}`}>{x.w}</span>{' '}</>
+          ) : (
+            <><span class="w w--t" style={`--i:${x.i}`}><a class="t" href={`#${x.k}`} role="button" aria-expanded="false" aria-controls={x.k} data-k={x.k} data-thumb={thumbs[x.k]} data-title={projects.find((p) => p.slug === x.k)?.title}>{x.t}<i class="t__n" aria-hidden="true">{String(x.n).padStart(2, '0')}</i><span class="t__fill" aria-hidden="true">{x.t}<i class="t__n">{String(x.n).padStart(2, '0')}</i></span></a>{x.after}</span>{' '}</>
+          )
+        )}
+      </div>
+      <p class="hint mono"><span><i class="hint__dot" aria-hidden="true"></i>Click a highlighted word to open it</span><span>Turin, Italy · Open to remote</span></p>
+
+      <div class="stash">
+        {triggers.map(({ k }) => {
+          const { n, prev, next } = around(k);
+          const p = projects.find((x) => x.slug === k);
+          return (
+            <section class="panel" id={k} aria-labelledby={`${k}-h`}>
+              <div class="panel__clip">
+                <div class="panel__in">
+                  <div class="panel__bar mono">
+                    <span>{String(n).padStart(2, '0')} / {triggers.length}{p ? ` · ${p.context}` : ''}</span>
+                    <span class="panel__nav">
+                      {prev && <button type="button" data-go={prev.k}><Icon name="arrow-left-linear" /><span>{prev.t}</span></button>}
+                      {next && <button type="button" data-go={next.k}><span>{next.t}</span><Icon name="arrow-right-linear" /></button>}
+                      <button type="button" data-go="" class="panel__x">Close</button>
+                    </span>
+                  </div>
+
+                  {p && (
+                    <div class="proj">
+                      <figure class="proj__shot">
+                        <Picture src={p.image} alt={p.alt} formats={['avif', 'webp']} widths={[640, 1024, 1440, 2048]} sizes="(max-width: 900px) 92vw, 56vw" loading="lazy" decoding="async" />
+                      </figure>
+                      <div class="proj__body">
+                        <h2 id={`${k}-h`}>{p.title}</h2>
+                        <p class="proj__kicker">{p.kicker}</p>
+                        {p.facts.length > 0 && (
+                          <dl class="facts">
+                            {p.facts.map((f) => <div><dt class="mono">{f.label}</dt><dd>{f.value}</dd></div>)}
+                          </dl>
+                        )}
+                        {p.points.length > 0 && <ul class="points">{p.points.map((pt) => <li>{pt}</li>)}</ul>}
+                        {p.note && <p class="note">{p.note}</p>}
+                        <a class="btn" href={p.link.href} target="_blank" rel="noopener">{p.link.label}<Icon name="arrow-right-up-linear" /></a>
+                      </div>
+                    </div>
+                  )}
+
+                  {k === 'profile' && (
+                    <div class="about">
+                      <div>
+                        <h2 id={`${k}-h`} class="about__say">I’m Davide, a full stack developer specialised in frontend. For 7+ years I’ve designed and built web products in Italy, Portugal and Finland: e-commerce, travel booking, SaaS and scientific platforms.</h2>
+                        <dl class="facts facts--row">
+                          <div><dt class="mono">Languages</dt><dd class="stack"><span>Italian, native</span><span>English, business fluent</span></dd></div>
+                          <div><dt class="mono">Education</dt><dd class="stack"><span>Software Developer Specialization, ENGIM Torino</span><span>Master in Landscape Architecture, Leeds Beckett University</span><span>Bachelor in Agricultural Science, University of Turin</span></dd></div>
+                        </dl>
+                      </div>
+                      <dl class="facts">
+                        {skills.map((s) => <div><dt class="mono">{s.label}</dt><dd>{s.value}</dd></div>)}
+                      </dl>
+                    </div>
+                  )}
+
+                  {k === 'path' && (
+                    <div class="route">
+                      <h2 id={`${k}-h`} class="sr">Career path, 2018 to now</h2>
+                      <ol>
+                        {path.map((r) => (
+                          <li>
+                            <span class="mono route__when">{r.when}</span>
+                            <strong>{r.org}</strong>
+                            <span class="route__role">{r.role}</span>
+                            <span class="mono route__where">{r.where}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+
+                  {k === 'contact' && (
+                    <div class="hello">
+                      <h2 id={`${k}-h`} class="sr">Contact</h2>
+                      <a class="hello__mail" href="mailto:lamortedavide@gmail.com">lamortedavide@gmail.com</a>
+                      <div class="hello__links">
+                        <a class="btn btn--solid" href="/Davide-Lamorte-CV-2026.pdf" download>Download CV<Icon name="download-minimalistic-linear" /></a>
+                        <a class="btn" href="tel:+393471680367">+39 347 168 0367</a>
+                        <a class="btn" href="https://aclanthology.org/2024.rfp-1.2/" target="_blank" rel="noopener">Publication<Icon name="arrow-right-up-linear" /></a>
+                      </div>
+                      <p class="mono">Turin, Italy · Open to remote · Italian, English</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </main>
+
+    <div class="peek" aria-hidden="true"><div class="peek__card"><img alt="" /><p class="peek__cap mono"><span class="peek__n"></span><span class="peek__t"></span><span class="peek__go">Open</span></p></div></div>
+    <script>import '../scripts/site';</script>
+  </body>
+</html>
