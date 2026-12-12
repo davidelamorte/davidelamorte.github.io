@@ -108,13 +108,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* with JS, panels wait off-stage and unfold inside the sentence; without it they are simply the rest of the page */
 .js .stash .panel { display: none; }
-.js .say .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.9s var(--ease); }
-.js .say .panel.is-open { grid-template-rows: 1fr; }
-.js .say .panel.no-anim { transition: none; }
-.js .panel__clip { overflow: hidden; min-height: 0; }
-.js .say .panel__in > * { opacity: 0; transform: translateY(24px); transition: opacity 0.5s var(--ease), transform 0.9s var(--ease); }
-.js .say .panel.is-open .panel__in > * { opacity: 1; transform: none; transition-delay: 0.16s; }
-.js .say .panel.is-open .panel__in > :first-child { transition-delay: 0.06s; }
+.js .say .panel { display: block; }
+/* the height is driven from the script together with the scroll; closed is 0, open is the content's own height */
+.js .say .panel__clip { overflow: hidden; height: 0; }
+.js .say .panel.is-open .panel__clip { height: auto; }
+.js .say .panel__in > * { opacity: 0; transform: translateY(14px); transition: opacity 0.3s ease, transform 0.5s ease; }
+.js .say .panel.is-open .panel__in > * { opacity: 1; transform: none; transition: opacity 0.6s ease 0.12s, transform 0.8s var(--ease) 0.12s; }
+.js .say .panel.is-open .panel__in > :first-child { transition-delay: 0.04s; }
+.js .say .panel.no-anim .panel__in > * { transition: none; }
 html:not(.js) .stash { margin-top: 48px; }
 
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px; border: 2px solid var(--fg); border-radius: 99px; font-weight: 700; font-size: 0.98rem; transition: background-color 0.3s, color 0.3s; }

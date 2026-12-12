@@ -1,4 +1,9 @@
 import gsap from 'gsap';
+import { CustomEase } from 'gsap/CustomEase';
+
+gsap.registerPlugin(CustomEase);
+/* One curve for the whole unfold: it starts softly and settles long, so a tall panel never lurches open. */
+const unfold = CustomEase.create('unfold', '0.3, 0, 0.1, 1');
 
 const root = document.documentElement;
 const say = document.querySelector<HTMLElement>('.say')!;
@@ -24,17 +29,13 @@ const lineEnd = (t: HTMLElement) => {
   return last;
 };
 
-/* Bring the word's line near the top while its panel is still unfolding: the page grows under the scroll,
-   so the position is set frame by frame instead of asking the browser for one smooth scroll. */
-const pos = { y: 0 };
-let gliding: gsap.core.Tween | null = null;
-const glide = (top: number, instant: boolean) => {
-  gliding?.kill();
-  if (instant) return window.scrollTo({ top, behavior: 'instant' });
-  pos.y = scrollY;
-  gliding = gsap.to(pos, { y: Math.max(0, top), duration: 0.95, ease: 'power3.out', onUpdate: () => window.scrollTo({ top: pos.y, behavior: 'instant' }) });
-};
-['wheel', 'touchstart', 'pointerdown'].forEach((ev) => addEventListener(ev, () => gliding?.kill(), { passive: true }));
+/* The panel's height and the page scroll are one movement: a single tween sets both on every frame,
+   so the word travels to the top of the window at the same pace as its panel opens underneath it. */
+const clipOf = (p: HTMLElement) => p.querySelector<HTMLElement>('.panel__clip')!;
+let motion: gsap.core.Tween | null = null;
+let follow = true;
+const settle = () => { motion?.progress(1); motion = null; };
+['wheel', 'touchstart', 'pointerdown'].forEach((ev) => addEventListener(ev, () => { follow = false; }, { passive: true }));
 
 const setTone = (k: string | null) => (k ? (root.dataset.tone = k) : delete root.dataset.tone);
 
@@ -56,11 +57,13 @@ const putAway = (k: string) => {
 function show(k: string, instant = false) {
   if (open === k) return hide();
   const t = trigger(k), p = panel(k);
+  settle();
   if (open) {
     // swap: the previous panel leaves at once and the page holds still where the reader is
     const old = panel(open);
     const above = !!(old.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING);
     const h = old.offsetHeight;
+    clipOf(old).style.height = '';
     putAway(open);
     if (above) window.scrollBy({ top: -h, behavior: 'instant' });
   }
@@ -68,11 +71,24 @@ function show(k: string, instant = false) {
   open = k;
   setTone(k);
   mark();
+  history.replaceState(null, '', '#' + k);
+  const c = clipOf(p);
+  const to = Math.max(0, t.getBoundingClientRect().top + scrollY - Math.max(76, innerHeight * 0.1));
   p.classList.toggle('no-anim', instant || reduced);
   void p.offsetHeight;
   p.classList.add('is-open');
-  glide(t.getBoundingClientRect().top + scrollY - Math.max(76, innerHeight * 0.1), instant || reduced);
-  history.replaceState(null, '', '#' + k);
+  if (instant || reduced) { c.style.height = ''; return window.scrollTo({ top: to, behavior: 'instant' }); }
+  const h = c.scrollHeight, from = scrollY, at = { v: 0 };
+  follow = true;
+  c.style.height = '0px';
+  motion = gsap.to(at, {
+    v: 1, duration: gsap.utils.clamp(0.7, 1, 0.55 + h / 2400), ease: unfold,
+    onUpdate: () => {
+      c.style.height = h * at.v + 'px';
+      if (follow) window.scrollTo({ top: from + (to - from) * at.v, behavior: 'instant' });
+    },
+    onComplete: () => { c.style.height = ''; },
+  });
 }
 
 function hide() {
@@ -83,11 +99,14 @@ function hide() {
   mark();
   history.replaceState(null, '', location.pathname);
   if (reduced) return putAway(k);
+  motion?.kill();
+  const c = clipOf(p), h = c.offsetHeight, at = { v: 1 };
+  c.style.height = h + 'px';
   p.classList.remove('no-anim', 'is-open');
-  p.addEventListener('transitionend', function done(e) {
-    if (e.target !== p) return;
-    p.removeEventListener('transitionend', done);
-    if (open !== k) putAway(k);
+  motion = gsap.to(at, {
+    v: 0, duration: gsap.utils.clamp(0.55, 0.8, 0.45 + h / 3000), ease: unfold,
+    onUpdate: () => { c.style.height = h * at.v + 'px'; },
+    onComplete: () => { c.style.height = ''; if (open !== k) putAway(k); },
   });
 }
 
@@ -123,6 +142,7 @@ addEventListener('resize', () => {
   clearTimeout(rz);
   rz = window.setTimeout(() => {
     if (!open) return;
+    settle();
     const p = panel(open);
     stash.append(p);
     lineEnd(trigger(open)).after(p);
