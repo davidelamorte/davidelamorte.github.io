@@ -158,7 +158,7 @@ export const projects: Project[] = [
 ];
 
 export const path: { when: string; where: string; org: string; role: string; peek?: string }[] = [
-  { when: '2025 — now', where: 'Turin & remote', org: 'Devpunks · Volvere', role: 'Senior Frontend Developer, freelance · founder of Volvere', peek: 'worx' },
+  { when: '2025 — now', where: 'Turin & remote', org: 'Devpunks · Volvere', role: 'Senior Product Engineer, freelance', peek: 'worx' },
   { when: '2023 — 2025', where: 'Milan', org: 'University of Milan', role: 'Full Stack Developer · Research Fellow', peek: 'labanof' },
   { when: '2020 — 2022', where: 'Helsinki', org: 'Sayduck', role: 'Full Stack Developer, leading frontend', peek: 'sayduck' },
   { when: '2020', where: 'Porto', org: 'Hostelworld', role: 'Full Stack Developer, Innovation & Research', peek: 'hostelworld' },
