@@ -50,7 +50,7 @@ export const projects: Project[] = [
     note: 'Private tool, not publicly accessible. Plates shown are from the platform’s anatomical catalogue.',
     link: { href: 'https://www.labanof.unimi.it/forense.html', label: 'About LABANOF' },
     image: labanof,
-    alt: 'LABANOF catalogue plates: skull in six views, skull injury patterns, right clavicle and coccyx divided into numbered sectors',
+    alt: 'LABANOF catalogue plates: skull in six views, then femur, right clavicle and coccyx divided into numbered sectors',
     layout: 'wide',
   },
   {
