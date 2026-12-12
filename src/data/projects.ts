@@ -117,7 +117,7 @@ export const projects: Project[] = [
     points: [
       'Producers describe their material in plain language: no app to install, no form to learn.',
       'Channel-agnostic architecture: one AI core serves WhatsApp and the web.',
-      'Privacy-first data layer: phone numbers and messages stored only as SHA-256 hashes.',
+      'A message becomes a structured record of the material, with an estimate of its value and the routes it could take.',
     ],
     link: { href: 'https://volvere.tech', label: 'volvere.tech' },
     image: volvere, host: 'volvere.tech',
