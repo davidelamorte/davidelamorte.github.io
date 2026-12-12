@@ -112,7 +112,7 @@ export const projects: Project[] = [
     kicker: 'An AI platform that helps farmers sell their by-products to industrial buyers — via WhatsApp or the web.',
     facts: [
       { label: 'Role', value: 'Product, UX/UI, frontend and AI backend' },
-      { label: 'Stack', value: 'Three.js · GSAP · Python · FastAPI · Claude API · RAG · PostgreSQL · Twilio WhatsApp' },
+      { label: 'Stack', value: 'Next.js · TypeScript · Three.js · GSAP · Python · FastAPI · Claude API · RAG · PostgreSQL · Twilio WhatsApp' },
     ],
     points: [
       'Producers describe their material in plain language: no app to install, no form to learn.',
