@@ -107,7 +107,7 @@ export const projects: Project[] = [
     layout: 'split',
   },
   {
-    slug: 'volvere', num: '05', context: 'Own product · 2026 — now',
+    slug: 'volvere', num: '05', context: 'Personal project · 2026 — now',
     title: 'Volvere', short: 'Volvere',
     kicker: 'An AI platform that helps farmers sell their by-products to industrial buyers — via WhatsApp or the web.',
     facts: [
