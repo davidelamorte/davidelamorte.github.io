@@ -14,8 +14,8 @@ const sentence: Tok[] = [
   'I’m Davide Lamorte, a', { k: 'profile', t: 'full stack developer' }, 'specialised in frontend, based in Turin. In',
   { k: 'path', t: '7+ years' }, 'I’ve built interfaces for a', { k: 'labanof', t: 'forensic catalogue', after: ',' },
   'a large-scale', { k: 'worx', t: 'e-commerce', after: ',' }, 'a', { k: 'sayduck', t: '3D platform', after: ',' },
-  { k: 'hostelworld', t: 'travel experiences', after: ',' }, { k: 'volvere', t: 'my own project', after: ',' },
-  { k: 'nextatlas', t: 'trend forecasting' }, 'and more. There’s', { k: 'timeframe', t: 'a paper', after: ',' }, 'too.',
+  { k: 'hostelworld', t: 'travel experiences', after: ',' }, { k: 'nextatlas', t: 'trend forecasting', after: ',' },
+  { k: 'volvere', t: 'my own project' }, 'and more. There’s', { k: 'timeframe', t: 'a paper', after: ',' }, 'too.',
   { k: 'contact', t: 'Say hello', after: '.' },
 ];
 const triggers = sentence.filter((t): t is Exclude<Tok, string> => typeof t !== 'string');
@@ -39,7 +39,7 @@ const skills = [
   { label: 'Visualisation & motion', value: 'D3.js · Three.js · GSAP' },
   { label: 'AI', value: 'LLM integration (OpenAI, Claude) · RAG · Semantic search' },
   { label: 'Quality & delivery', value: 'Performance & SEO · Accessibility (WCAG) · Jest · pytest · GitHub Actions · Docker' },
-  { label: 'How I work', value: 'Requirement workshops · Frontend architecture · Mentoring' },
+  { label: 'How I work', value: 'Requirement workshops · End-to-end architecture · Mentoring' },
 ];
 const title = 'Davide Lamorte · Senior Full Stack Developer — Frontend Specialist';
 const description = 'Portfolio of Davide Lamorte, senior full stack developer specialised in frontend with 7+ years building web products: e-commerce, travel booking, SaaS and scientific platforms. Based in Turin, open to remote.';
@@ -163,8 +163,12 @@ const jsonLd = {
                           <div><dt class="mono">Education</dt><dd class="stack"><span>Software Developer Specialization, ENGIM Torino</span><span>Master in Landscape Architecture, Leeds Beckett University</span><span>Bachelor in Agricultural Science, University of Turin</span></dd></div>
                         </dl>
                       </div>
-                      <dl class="facts">
-                        {skills.map((s) => <div><dt class="mono">{s.label}</dt><dd>{s.value.split(' · ').join('\u00a0· ')}</dd></div>)}
+                      <dl class="facts facts--skills">
+                        {skills.map((s) => {
+                          const items = s.value.split(' · ');
+                          // each skill stays whole on its line, with its separator glued to it
+                          return <div><dt class="mono">{s.label}</dt><dd>{items.map((x, i) => <span class={x.length > 24 ? 'sk sk--long' : 'sk'}>{i < items.length - 1 ? x + '\u00a0·' : x}</span>).reduce((a: any[], el, i) => (i ? [...a, ' ', el] : [el]), [])}</dd></div>;
+                        })}
                       </dl>
                     </div>
                   )}

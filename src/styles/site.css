@@ -136,6 +136,10 @@ html:not(.js) .stash { margin-top: 48px; }
 .facts dt { padding-top: 0.3em; color: var(--fg2); }
 .facts dd { font-size: 1.04rem; line-height: 1.6; }
 .facts .stack span { display: block; }
+.facts--skills dd { text-wrap: balance; }
+.facts--skills .sk { white-space: nowrap; }
+/* an item longer than a phone line may wrap inside itself rather than run past the edge */
+@media (max-width: 699px) { .facts--skills .sk--long { white-space: normal; } }
 .points { display: grid; gap: 13px; width: 100%; padding-top: 18px; border-top: 1px solid var(--line); }
 .points li { position: relative; padding-left: 1.6em; font-size: 1.04rem; line-height: 1.6; text-wrap: pretty; }
 .points li::before { content: ''; position: absolute; left: 0; top: 0.76em; width: 0.7em; height: 2px; background: var(--fg); }

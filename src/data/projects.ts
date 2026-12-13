@@ -107,7 +107,7 @@ export const projects: Project[] = [
     layout: 'split',
   },
   {
-    slug: 'volvere', num: '05', context: 'Personal project · 2026 — now',
+    slug: 'volvere', num: '06', context: 'Personal project · 2026 — now',
     title: 'Volvere', short: 'Volvere',
     kicker: 'An AI platform that helps farmers sell their by-products to industrial buyers — via WhatsApp or the web.',
     facts: [
@@ -132,7 +132,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'nextatlas', num: '06', context: 'Enhancers · Turin · 2018 — 2020',
+    slug: 'nextatlas', num: '05', context: 'Enhancers · Turin · 2018 — 2020',
     title: 'Nextatlas', short: 'Nextatlas',
     kicker: 'A trend forecasting and consumer intelligence platform. I worked on its frontend during my time at Enhancers.',
     facts: [
