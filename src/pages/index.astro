@@ -33,11 +33,13 @@ const around = (k: string) => {
 };
 
 const skills = [
-  { label: 'Frontend', value: 'React · Next.js · TypeScript · JavaScript · Redux · SWR · GraphQL' },
-  { label: 'UI & design', value: 'UX/UI · Design systems · Material UI · Storybook · SCSS' },
-  { label: 'Visualisation', value: 'D3.js · Three.js · GSAP' },
-  { label: 'Tooling', value: 'Jest · OpenTelemetry · Docker · Kubernetes · GitHub Actions' },
-  { label: 'Backend & AI', value: 'Node.js · Express · Python · FastAPI · MongoDB · PostgreSQL · OpenAI API · Claude API · RAG' },
+  { label: 'Frontend', value: 'React · Next.js · TypeScript · Redux · GraphQL · SWR' },
+  { label: 'Design & UI', value: 'UX/UI design · Design systems · Storybook · Material UI' },
+  { label: 'Visualisation & motion', value: 'D3.js · Three.js · GSAP' },
+  { label: 'Backend & data', value: 'Node.js · Express · Python · FastAPI · PostgreSQL · MongoDB' },
+  { label: 'AI', value: 'LLM integration (OpenAI, Claude) · RAG · Semantic search' },
+  { label: 'Quality & delivery', value: 'Performance & SEO · Accessibility (WCAG) · Jest · pytest · GitHub Actions · Docker' },
+  { label: 'How I work', value: 'Requirement workshops · Frontend architecture · Mentoring' },
 ];
 const title = 'Davide Lamorte · Senior Full Stack Developer — Frontend Specialist';
 const description = 'Portfolio of Davide Lamorte, senior full stack developer specialised in frontend with 7+ years building web products: e-commerce, travel booking, SaaS and scientific platforms. Based in Turin, open to remote.';
@@ -155,14 +157,14 @@ const jsonLd = {
                   {k === 'profile' && (
                     <div class="about">
                       <div>
-                        <h2 id={`${k}-h`} class="about__say">I’m Davide, a full stack developer specialised in frontend. For 7+ years I’ve designed and built web products in Italy, Portugal and Finland: e-commerce, travel booking, SaaS and scientific platforms.</h2>
+                        <h2 id={`${k}-h`} class="about__say">Strongest where interface meets architecture: React, Next.js and TypeScript, design systems, data visualisation and AI features. Built for startups, scale-ups and research institutions in Italy, Portugal and Finland.</h2>
                         <dl class="facts facts--row">
                           <div><dt class="mono">Languages</dt><dd class="stack"><span>Italian, native</span><span>English, business fluent</span></dd></div>
                           <div><dt class="mono">Education</dt><dd class="stack"><span>Software Developer Specialization, ENGIM Torino</span><span>Master in Landscape Architecture, Leeds Beckett University</span><span>Bachelor in Agricultural Science, University of Turin</span></dd></div>
                         </dl>
                       </div>
                       <dl class="facts">
-                        {skills.map((s) => <div><dt class="mono">{s.label}</dt><dd>{s.value}</dd></div>)}
+                        {skills.map((s) => <div><dt class="mono">{s.label}</dt><dd>{s.value.split(' · ').join('\u00a0· ')}</dd></div>)}
                       </dl>
                     </div>
                   )}
